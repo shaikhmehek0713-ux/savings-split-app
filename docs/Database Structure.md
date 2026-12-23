@@ -1,53 +1,46 @@
-# Database Structure
+# Savings Split App - Database Structure
 
-The Savings Split App uses MongoDB Atlas with Mongoose to store user information, account balances and transaction history.
-
-## 1. User Collection
-
-Stores registered user details.
-
-| Field  | Type |       Description |
-|---|---|---|
-| _id |   ObjectId   |     Unique user ID |
-| name |   String    |       User's name |
-| email |   String   |      User's email address |
-| password | String|   Hashed password |
-| createdAt | Date |    Account creation date |
-
-## 2. Account Collection
-
-Stores the user's Needs, Wants and Savings accounts.
-
-| Field | Type | Description |
-|---|---|---|
-| _id | ObjectId | Unique account ID |
-| userId | ObjectId | Reference to User |
-| accountType | String | Needs, Wants or Savings |
-| balance | Number | Account balance in paise |
-| createdAt | Date | Account creation date |
-
-## 3. Transaction Collection
-
-Stores money transfers and transaction history.
-
-| Field | Type | Description |
-|---|---|---|
-| _id | ObjectId | Unique transaction ID |
-| userId | ObjectId | Reference to User |
-| fromAccount | ObjectId | Source account |
-| toAccount | ObjectId | Destination account |
-| amount | Number | Transfer amount in paise |
-| createdAt | Date | Transaction date |
+Database: MongoDB Atlas, database name `savingsdb`. Built with Mongoose.
 
 ## Relationships
+- One **User** has many **Accounts**.
+- One **Account** has many **Transactions**.
+- Every **Transaction** also stores its **User**.
 
-- One user can have multiple accounts.
-- One user can have multiple transactions.
-- Each account belongs to one user.
-- Transactions record transfers between accounts.
+```
+User 1 ---- * Account 1 ---- * Transaction
+```
 
-## Important Notes
+## Collection: users
+| Field | Type | Rules |
+|---|---|---|
+| _id | ObjectId | automatic |
+| name | String | required |
+| email | String | required, unique |
+| password | String | required, stored hashed (bcrypt) |
+| createdAt, updatedAt | Date | automatic |
 
-- MongoDB Atlas is used as the database.
-- Mongoose manages database models and operations.
-- Money is stored in whole paise to avoid rounding errors.
+## Collection: accounts
+| Field | Type | Rules |
+|---|---|---|
+| _id | ObjectId | automatic |
+| user | ObjectId (ref User) | required |
+| name | String | required (Needs, Wants, Savings) |
+| accountNumber | String | required, unique |
+| balance | Number | default 0, minimum 0, stored in paise |
+| percentage | Number | required (share of the chosen scheme) |
+| createdAt, updatedAt | Date | automatic |
+
+## Collection: transactions
+| Field | Type | Rules |
+|---|---|---|
+| _id | ObjectId | automatic |
+| user | ObjectId (ref User) | required |
+| account | ObjectId (ref Account) | required |
+| type | String | required, `split` or `transfer` |
+| amount | Number | required, in paise (negative = money out) |
+| createdAt, updatedAt | Date | automatic |
+
+## Design notes
+- Money is stored in whole paise to avoid decimal rounding errors.
+- Splits and transfers run inside a database transaction, so balances and transaction records never get out of step.

@@ -8,9 +8,14 @@ const router = express.Router();
 // REGISTER
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, password } = req.body;
+    const email = (req.body.email || "").trim().toLowerCase();
     if (!name || !email || !password)
       return res.status(400).json({ message: "All fields are required" });
+    if (!/^\S+@\S+\.\S+$/.test(email))
+      return res.status(400).json({ message: "Enter a valid email" });
+    if (password.length < 6)
+      return res.status(400).json({ message: "Password must be at least 6 characters" });
 
     const exists = await User.findOne({ email });
     if (exists)
@@ -27,7 +32,8 @@ router.post("/register", async (req, res) => {
 // LOGIN
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const password = req.body.password || "";
+    const email = (req.body.email || "").trim().toLowerCase();
     const user = await User.findOne({ email });
     if (!user)
       return res.status(400).json({ message: "Invalid email or password" });

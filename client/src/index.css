@@ -1,111 +1,1112 @@
+/* ==================================================
+   SAVINGS SPLIT — PREMIUM BANKING UI
+   Organized Stylesheet
+================================================== */
+
+
+/* ==================================================
+   01. IMPORTS & FONTS
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+
+/* ==================================================
+   02. THEME VARIABLES
+================================================== */
+
+/* DARK THEME */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  font-family: 'DM Sans', sans-serif;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --bg: #17120f;
+  --surface: #241b16;
+  --surface-2: #30231c;
+  --card: #2b211b;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --text: #e9dfd2;
+  --text-h: #fff8ed;
+  --muted: #a99a8b;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --accent: #d6ad60;
+  --accent-hover: #e7c47e;
+  --accent-bg: rgba(214,173,96,.13);
+
+  --border: #49372a;
+  --shadow: 0 12px 35px rgba(0,0,0,.25);
+
+  --radius: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* LIGHT THEME */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+:root[data-theme="light"] {
+  --bg: #f5efe5;
+  --surface: #fffaf2;
+  --surface-2: #f0e5d5;
+  --card: #fffaf2;
+
+  --text: #574638;
+  --text-h: #342317;
+  --muted: #897765;
+
+  --accent: #b78a42;
+  --accent-hover: #9e7332;
+  --accent-bg: rgba(183,138,66,.13);
+
+  --border: #e7d9c5;
+  --shadow: 0 10px 30px rgba(76,54,30,.08);
+}
+
+
+/* ==================================================
+   03. GLOBAL RESET & BASE STYLES
+================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--text);
+
+  transition: background .3s ease, color .3s ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100%;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
+h2,
+h3,
+h4 {
   color: var(--text-h);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
-  margin: 0;
+  line-height: 1.6;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--accent);
+  text-decoration: none;
 }
 
-code {
+
+/* ==================================================
+   04. ANIMATIONS
+================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==================================================
+   05. MAIN BANKING APP LAYOUT
+================================================== */
+
+.bank-app {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: 115px;
+}
+
+.bank-main {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px 35px;
+}
+
+.dashboard {
+  width: 100%;
+  animation: fadeIn .4s ease;
+}
+
+
+/* ==================================================
+   06. HEADER & BRANDING
+================================================== */
+
+.bank-header {
+  max-width: 1250px;
+  margin: auto;
+  padding: 28px 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bank-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Brand Logo */
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+  background: #f9e89a;
+  color: #24190e;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.bank-brand h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.bank-brand p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Header Buttons */
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.header-btn {
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--accent);
+
+  font-size: 20px;
+  transition: .25s ease;
+}
+
+.header-btn:hover {
+  background: var(--accent-bg);
+  transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   07. COMMON PAGE HEADINGS
+================================================== */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.dashboard-header p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ==================================================
+   08. DASHBOARD — TOTAL BALANCE CARD
+================================================== */
+
+.balance-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 38px;
+  margin-bottom: 38px;
+
+  border-radius: 28px;
+
+  background: linear-gradient(130deg,#493321,#25180f);
+  border: 1px solid rgba(214,173,96,.35);
+
+  box-shadow: var(--shadow);
+}
+
+/* Decorative Circle */
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -70px;
+  top: -100px;
+
+  border: 1px solid rgba(249,232,154,.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 25px rgba(249,232,154,.04),
+    0 0 0 50px rgba(249,232,154,.03);
+}
+
+.balance-card p {
+  color: #ead5ac;
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  margin-bottom: 12px;
 }
+
+.balance-card h1 {
+  color: #fff7e8;
+  font-size: clamp(34px,5vw,52px);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.balance-card span {
+  color: #c9b69a;
+  font-size: 13px;
+}
+
+/* Light Theme Balance Card */
+
+:root[data-theme="light"] .balance-card {
+  background: linear-gradient(130deg,#d8b879,#a87d3e);
+}
+
+
+/* ==================================================
+   09. DASHBOARD — SAVINGS ACCOUNT SECTIONS
+================================================== */
+
+.accounts-section,
+.recent-section {
+  margin-bottom: 35px;
+}
+
+.accounts-section > h2,
+.recent-section > h2 {
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+/* Account Grid */
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+/* Individual Account Cards */
+
+.account-card {
+  padding: 25px;
+
+  border-radius: 22px;
+  border: 1px solid var(--border);
+
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  transition: .25s ease;
+}
+
+.account-card:hover {
+  transform: translateY(-5px);
+}
+
+.account-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.account-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.account-card h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.account-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Needs Account */
+
+.account-card.needs {
+  border-top: 4px solid #d6ad60;
+}
+
+.account-card.needs h2 {
+  color: #e5bd72;
+}
+
+/* Wants Account */
+
+.account-card.wants {
+  border-top: 4px solid #bd8b65;
+}
+
+.account-card.wants h2 {
+  color: #d6a17b;
+}
+
+/* Savings Account */
+
+.account-card.savings {
+  border-top: 4px solid #91a47a;
+}
+
+.account-card.savings h2 {
+  color: #a9c28d;
+}
+
+
+/* ==================================================
+   10. TRANSACTION ROWS — DASHBOARD
+================================================== */
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 19px;
+  margin-bottom: 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 17px;
+
+  background: var(--surface);
+  transition: .25s ease;
+}
+
+.transaction-row:hover {
+  background: var(--surface-2);
+}
+
+.transaction-row h4 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.transaction-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.transaction-row strong {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.recent-section .transaction-row {
+  background: var(--surface);
+}
+
+
+/* ==================================================
+   11. SPLIT MONEY & TRANSFER MONEY FORMS
+================================================== */
+
+/* Form Container */
+
+.accounts-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  padding: 28px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  box-shadow: var(--shadow);
+}
+
+/* Form Labels */
+
+.accounts-section form label {
+  margin-top: 8px;
+
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Input Fields */
+
+.accounts-section input,
+.accounts-section select {
+  width: 100%;
+  min-height: 53px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  outline: none;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  font-size: 14px;
+  transition: .25s ease;
+}
+
+/* Input Focus */
+
+.accounts-section input:focus,
+.accounts-section select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.accounts-section input::placeholder {
+  color: var(--muted);
+}
+
+.accounts-section select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Form Buttons */
+
+.accounts-section form button {
+  width: 100%;
+  min-height: 53px;
+
+  margin-top: 18px;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 15px;
+
+  background: var(--accent);
+  color: #24190e;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  transition: .25s ease;
+}
+
+.accounts-section form button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.accounts-section form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Form Messages */
+
+.accounts-section form > p {
+  padding: 13px 16px;
+
+  border-radius: 12px;
+
+  background: var(--accent-bg);
+  color: var(--accent);
+
+  font-size: 13px;
+}
+
+/* Allocation Rows */
+
+.accounts-section form .transaction-row {
+  margin-bottom: 0;
+  background: var(--surface-2);
+}
+
+
+/* ==================================================
+   12. TRANSACTION HISTORY PAGE
+================================================== */
+
+.history-page {
+  width: 100%;
+  animation: fadeIn .4s ease;
+}
+
+.history-section {
+  margin-bottom: 35px;
+}
+
+.history-section > h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+/* History List */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* History Card */
+
+.history-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  padding: 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+
+  box-shadow: var(--shadow);
+  transition: .25s ease;
+}
+
+.history-card:hover {
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+/* History Information */
+
+.history-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.history-icon {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+  background: var(--accent-bg);
+  color: var(--accent);
+
+  font-size: 22px;
+}
+
+.history-info h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.history-info p {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.history-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Transaction Amount */
+
+.history-amount {
+  color: var(--accent);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+/* Empty History State */
+
+.history-empty {
+  text-align: center;
+  padding: 55px 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+.history-empty span {
+  display: block;
+  color: var(--accent);
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.history-empty h3 {
+  margin-bottom: 8px;
+}
+
+.history-empty p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   13. LOGIN & REGISTER PAGES
+================================================== */
+
+/* Authentication Page Background */
+
+.auth-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 35px 20px;
+
+  background:
+    radial-gradient(circle at 15% 15%, rgba(214,173,96,.12), transparent 35%),
+    var(--bg);
+}
+
+/* Authentication Branding */
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-logo {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 12px;
+
+  border-radius: 19px;
+
+  background: #f9e89a;
+  color: #24190e;
+
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.auth-brand h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.auth-brand p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Authentication Card */
+
+.auth-page form,
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+
+  padding: 35px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  box-shadow: var(--shadow);
+}
+
+.auth-card {
+  max-width: 440px;
+  padding: 38px;
+  border-radius: 26px;
+}
+
+/* Authentication Headings */
+
+.auth-page h1,
+.auth-card h1 {
+  font-family: 'Playfair Display',serif;
+  margin-bottom: 12px;
+}
+
+.auth-card h1 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+/* Authentication Description */
+
+.auth-eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* Authentication Inputs */
+
+.auth-page input,
+.auth-card input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface-2);
+  color: var(--text);
+  outline: none;
+}
+
+/* Authentication Buttons */
+
+.auth-page button,
+.auth-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+
+  border: none;
+  border-radius: 13px;
+
+  background: var(--accent);
+  color: #24190e;
+  font-weight: 700;
+}
+
+/* Premium Login Button */
+
+.auth-submit {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--accent);
+  color: #24190e;
+
+  font-weight: 800;
+  transition: .25s ease;
+}
+
+.auth-submit:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* Authentication Links */
+
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Authentication Footer */
+
+.auth-footer {
+  margin-top: 25px;
+
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Authentication Error */
+
+.error {
+  color: #e58d7c;
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   14. BOTTOM NAVIGATION
+================================================== */
+
+.bank-bottom-nav {
+  position: fixed;
+  z-index: 100;
+
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(460px,calc(100% - 30px));
+  padding: 10px;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  background: #241b16;
+  border: 1px solid #49372a;
+  border-radius: 25px;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.4);
+}
+
+.bank-nav-item {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  padding: 10px 4px;
+
+  border-radius: 17px;
+
+  color: #b6a797;
+  text-decoration: none;
+
+  transition: .25s ease;
+}
+
+.bank-nav-icon {
+  font-size: 23px;
+}
+
+.bank-nav-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bank-nav-item.selected {
+  background: #f9e89a;
+  color: #24190e;
+}
+
+.bank-nav-item:hover:not(.selected) {
+  background: rgba(249,232,154,.1);
+}
+
+
+/* ==================================================
+   15. RESPONSIVE DESIGN — TABLET
+================================================== */
+
+@media(max-width:900px) {
+
+  /* Dashboard Accounts */
+
+  .account-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  /* Header */
+
+  .bank-header {
+    padding: 23px;
+  }
+
+  /* Main Content */
+
+  .bank-main {
+    padding: 20px 23px;
+  }
+}
+
+
+/* ==================================================
+   16. RESPONSIVE DESIGN — MOBILE
+================================================== */
+
+@media(max-width:600px) {
+
+  /* Header */
+
+  .bank-header {
+    padding: 19px 17px;
+  }
+
+  .bank-brand h2 {
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header-btn {
+    width: 39px;
+    height: 39px;
+  }
+
+  /* Main Content */
+
+  .bank-main {
+    padding: 16px;
+  }
+
+  /* Dashboard Headings */
+
+  .dashboard-header h1 {
+    font-size: 27px;
+  }
+
+  /* Balance Card */
+
+  .balance-card {
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .balance-card h1 {
+    font-size: 35px;
+  }
+
+  /* Account Grid */
+
+  .account-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .account-card {
+    padding: 21px;
+  }
+
+  /* Split & Transfer Forms */
+
+  .accounts-section form {
+    padding: 20px 16px;
+  }
+
+  .accounts-section > h2,
+  .recent-section > h2 {
+    font-size: 19px;
+  }
+
+  .transaction-row {
+    padding: 15px;
+  }
+
+  /* History */
+
+  .history-card {
+    padding: 15px;
+  }
+
+  .history-info {
+    gap: 10px;
+  }
+
+  .history-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .history-amount {
+    font-size: 14px;
+  }
+
+  /* Bottom Navigation */
+
+  .bank-bottom-nav {
+    bottom: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .bank-nav-icon {
+    font-size: 21px;
+  }
+
+  .bank-nav-label {
+    font-size: 10px;
+  }
+
+  /* Login & Register */
+
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-page form,
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+
+
+/* ==================================================
+   END OF SAVINGS SPLIT STYLESHEET
+================================================== */

@@ -7,6 +7,7 @@ import Register from "./pages/Register";
 import Split from "./pages/Split";
 import Transfer from "./pages/Transfer";
 import History from "./pages/History";
+import Landing from "./pages/Landing";
 
 import Layout from "./components/Layout";
 
@@ -15,6 +16,11 @@ function App() {
 
   return (
     <Routes>
+      <Route
+        path="/welcome"
+        element={user ? <Navigate to="/" replace /> : <Landing />}
+      />
+
       <Route
         path="/login"
         element={user ? <Navigate to="/" replace /> : <Login />}
@@ -27,7 +33,7 @@ function App() {
 
       <Route
         path="/"
-        element={user ? <Layout /> : <Navigate to="/login" replace />}
+        element={user ? <Layout /> : <Navigate to="/welcome" replace />}
       >
         <Route index element={<Home />} />
         <Route path="split" element={<Split />} />
@@ -37,7 +43,7 @@ function App() {
 
       <Route
         path="*"
-        element={<Navigate to={user ? "/" : "/login"} replace />}
+        element={<Navigate to={user ? "/" : "/welcome"} replace />}
       />
     </Routes>
   );
